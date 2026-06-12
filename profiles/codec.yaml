@@ -1,0 +1,182 @@
+# ============================================================
+# Research profile: Image / Video Coding & Compression
+# ------------------------------------------------------------
+# A profile fully defines WHAT the tracker looks for:
+#   - the expert persona used to instruct the LLM
+#   - the keywords used for cheap local pre-filtering
+#   - the search queries sent to the academic APIs
+#   - the scoring / analysis guidance for the LLM
+#
+# Copy this file and edit it to track a completely different
+# research area. Point the PROFILE env var at your file.
+# ============================================================
+
+name: "Codec Paper Tracker"
+
+# Language the LLM should write its analysis in: "zh" or "en".
+language: "zh"
+
+# Short human-readable description of the research area.
+topic_description: "图像/视频编码与压缩（标准编码与神经网络编码）"
+
+# The persona / system instruction handed to the LLM.
+expert_persona: >
+  你是视频编码标准专家，熟悉 HEVC/H.265、VVC/H.266、AV1、AV2、EVC、MPEG/JVET、
+  神经图像/视频编解码、BD-BR、率失真优化、帧内预测、帧间预测、变换、量化、环路滤波、
+  熵编码、CCLM、LIC、BI-LIC、template-based prediction、regression model。
+
+# Extra topic-specific reasoning guidance injected into the prompt.
+analysis_guidance: >
+  请严格区分：
+  1. 真正的图像/视频编解码论文；
+  2. 视频理解、视频生成、图像增强、视觉大模型，但与编码关系较弱的论文；
+  3. 虽然不是标准编码论文，但可能对预测、残差建模、率失真优化、神经熵模型、
+     模板预测、BI-LIC/LIC/CCLM 有启发的论文。
+
+  注意：
+  - 不要只关注 HEVC/VVC/AV1 标准论文。
+  - learned image/video compression、point cloud compression、rate-distortion optimization、
+    entropy model、fast coding decision、coding complexity reduction 也应视为编解码相关。
+  - 如果论文可能启发编码工具设计，即使不是标准编码论文，也应给出 60 分以上。
+  - 只有与压缩、编码、码率、率失真、编码复杂度完全无关的视觉任务，才应判为 skip。
+  - 最终推荐中必须明确包含“性能情况”。请优先从 title/abstract/metadata 中提取：
+    BD-rate/BD-BR、bitrate saving、PSNR、MS-SSIM、VMAF、LPIPS、bpp、compression ratio、
+    encoding/decoding time、complexity、model size、dataset、baseline。
+  - 如果摘要没有给出具体性能数值，不要编造。必须明确写“摘要/元数据未明确报告性能数值”。
+
+# The specific research focus the analyst should always evaluate against.
+# Filled into the `domain_relevance` field of the analysis.
+custom_focus: >
+  这篇论文是否可能对帧间/帧内预测、残差建模、率失真优化、神经熵模型、模板预测、
+  BI-LIC / LIC / CCLM、回归模型预测、BD-BR 优化有启发。
+
+# Scoring rubric.
+scoring_guidance: >
+  评分规则：
+  - 90-100：非常值得推送，直接相关，可能启发编解码工具或实验。
+  - 75-89：值得推送，相关性较强。
+  - 60-74：可选，可能有间接启发。
+  - 40-59：Watch List，弱相关或需要人工确认。
+  - 0-39：不建议推送。
+
+# arXiv category query (only used when arXiv source is enabled).
+arxiv_categories: "cat:cs.MM OR cat:eess.IV OR cat:cs.CV OR cat:cs.LG"
+
+# Cheap local pre-filter. A paper must contain at least one keyword
+# (in title/abstract/categories) before it is sent to the LLM, unless
+# ANALYZE_ALL_CANDIDATES=true.
+keywords:
+  - video coding
+  - video compression
+  - image compression
+  - image coding
+  - codec
+  - coding efficiency
+  - compression efficiency
+  - rate-distortion
+  - rate distortion
+  - rate control
+  - rd optimization
+  - rdo
+  - bd-rate
+  - bd rate
+  - bd-br
+  - bjontegaard
+  - bitrate
+  - bits per pixel
+  - bpp
+  - hevc
+  - h.265
+  - vvc
+  - h.266
+  - av1
+  - av2
+  - mpeg
+  - jvet
+  - evc
+  - lcevc
+  - intra prediction
+  - inter prediction
+  - motion compensation
+  - motion estimation
+  - bi-prediction
+  - bidirectional prediction
+  - weighted prediction
+  - merge mode
+  - affine motion
+  - dmvr
+  - gpm
+  - template matching
+  - template-based prediction
+  - transform coding
+  - quantization
+  - entropy coding
+  - cabac
+  - loop filter
+  - deblocking
+  - sao
+  - alf
+  - cross-component
+  - cclm
+  - cross-component linear model
+  - illumination compensation
+  - local illumination compensation
+  - linear model prediction
+  - linear regression prediction
+  - coding unit
+  - cu partition
+  - coding tree unit
+  - ctu
+  - fast cu decision
+  - block partitioning
+  - prediction unit
+  - transform unit
+  - screen content coding
+  - scc
+  - intra block copy
+  - ibc
+  - point cloud compression
+  - video-based point cloud compression
+  - vpcc
+  - v-pcc
+  - point cloud coding
+  - geometry coding
+  - attribute coding
+  - octree coding
+  - pcc
+  - learned compression
+  - learned image compression
+  - learned video compression
+  - neural compression
+  - neural image compression
+  - neural video compression
+  - neural codec
+  - entropy model
+  - hyperprior
+  - autoregressive entropy
+  - latent representation
+
+# Search queries sent to each academic source.
+search_queries:
+  - learned video compression
+  - learned image compression
+  - neural image compression
+  - neural video compression
+  - video coding HEVC
+  - video coding VVC
+  - video coding H.266
+  - AV1 video compression
+  - rate distortion video coding
+  - entropy coding video compression
+  - intra prediction video coding
+  - inter prediction video coding
+  - motion compensation video coding
+  - transform coding image compression
+  - quantization video coding
+  - loop filter video coding
+  - adaptive loop filter video coding
+  - coding unit prediction video compression
+  - point cloud compression coding
+  - video-based point cloud compression
+  - geometry coding point cloud
+  - attribute coding point cloud

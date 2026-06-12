@@ -1,0 +1,66 @@
+# ============================================================
+# Example profile: LLM Agents & Tool Use
+# ------------------------------------------------------------
+# This is a second, completely different example profile that
+# demonstrates how the tracker generalizes to ANY research area
+# just by changing keywords, queries and prompt text.
+# ============================================================
+
+name: "LLM Agent Paper Tracker"
+
+language: "en"
+
+topic_description: "Large language model agents, tool use, planning, and multi-agent systems"
+
+expert_persona: >
+  You are a senior AI research scientist who follows progress in large language
+  model (LLM) agents, tool use, function calling, planning, reasoning, retrieval
+  augmented generation, memory, and multi-agent systems.
+
+analysis_guidance: >
+  Focus on papers that advance autonomous agents, planning, tool/function calling,
+  reasoning, evaluation of agents, or multi-agent coordination. Papers that merely
+  use an LLM as a black-box component for an unrelated task should score lower.
+  Prefer work with concrete methods, benchmarks, or ablations.
+
+custom_focus: >
+  Whether this paper could inspire better agent architectures, planning loops,
+  tool-use reliability, memory design, or agent evaluation.
+
+scoring_guidance: >
+  Scoring rubric:
+  - 90-100: directly about LLM agents / tool use, strong novelty.
+  - 75-89: clearly relevant, solid contribution.
+  - 60-74: optional, indirect relevance.
+  - 40-59: watch list, weak or uncertain relevance.
+  - 0-39: not relevant.
+
+arxiv_categories: "cat:cs.CL OR cat:cs.AI OR cat:cs.LG OR cat:cs.MA"
+
+keywords:
+  - llm agent
+  - language model agent
+  - autonomous agent
+  - tool use
+  - function calling
+  - react prompting
+  - planning
+  - reasoning
+  - chain of thought
+  - retrieval augmented generation
+  - rag
+  - multi-agent
+  - agent memory
+  - agent benchmark
+  - tool learning
+  - llm orchestration
+
+search_queries:
+  - llm agent tool use
+  - language model autonomous agent
+  - llm function calling
+  - multi-agent llm collaboration
+  - llm planning reasoning
+  - retrieval augmented generation agent
+  - llm agent benchmark evaluation
+  - llm agent memory
