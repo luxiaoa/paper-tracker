@@ -1,9 +1,17 @@
-# Paper Tracker Agent
+# Paper Tracker Agent: LLM Academic Paper Tracker
 
-A configurable academic-paper tracker. It pulls recent papers from several open
-scholarly APIs, asks an LLM to judge each one against a **research profile you
-define**, and emails you a digest. Topic, keywords, LLM provider, email backend
-and schedule are all configurable, so the same code works for any research area.
+**Paper Tracker Agent** is an open-source **paper-tracker** and **academic paper
+tracker** for automated literature review, research monitoring, and paper
+alerts. It pulls recent papers from arXiv, OpenAlex, Crossref, DBLP, and
+Semantic Scholar, asks an LLM to judge each paper against a **research profile
+you define**, and emails you a digest. Topic, keywords, LLM provider, email
+backend, and schedule are all configurable, so the same code works for any
+research area.
+
+Related keywords: `paper-tracker`, `academic-paper-tracker`, `academic paper
+tracker`, `research paper tracker`, `literature review agent`, `arxiv paper
+alert`, `LLM research agent`, `OpenAlex`, `Crossref`, `DBLP`, `Semantic
+Scholar`, `Gemini`, `OpenAI-compatible API`.
 
 > 一个可配置的学术论文追踪器：从多个开放学术 API 拉取最新论文，用大模型（LLM）按你定义的
 > **研究画像（profile）** 逐篇评估，并把结果汇总成邮件发给你。主题、关键词、大模型供应商、
@@ -20,6 +28,16 @@ and schedule are all configurable, so the same code works for any research area.
 - **Email digest (发送到邮箱)** — via SMTP (any provider) or the Resend API; prioritized list plus a "watch list"; labels in **Chinese or English** (`EMAIL_LANGUAGE`).
 - **De-duplication & memory** — a local SQLite DB means each paper is processed and emailed only once.
 - **No secrets in the repo** — all credentials come from a git-ignored `.env`.
+
+---
+
+## Common Use Cases
+
+- Build a personal academic paper tracker for any research topic.
+- Monitor arXiv, OpenAlex, Crossref, DBLP, and Semantic Scholar with one workflow.
+- Run an LLM-based literature review agent that scores and summarizes new papers.
+- Send daily or scheduled paper alerts by SMTP or Resend.
+- Maintain watch lists for papers that need manual review.
 
 ---
 
